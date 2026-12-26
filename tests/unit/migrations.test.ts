@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { beforeAll, describe, it, expect } from 'vitest';
 import initSqlJs from 'sql.js';
 import schemaSql from '../../src/db/migrations/0001_schema.sql?raw';
@@ -17,7 +18,7 @@ function count(sql: string): number {
 
 beforeAll(async () => {
   const SQL = await initSqlJs({
-    locateFile: (file: string) => `C:/Users/admin/Nouri/node_modules/sql.js/dist/${file}`,
+    locateFile: (file: string) => join(process.cwd(), 'node_modules', 'sql.js', 'dist', file),
   });
   db = new SQL.Database();
   db.run(schemaSql);
